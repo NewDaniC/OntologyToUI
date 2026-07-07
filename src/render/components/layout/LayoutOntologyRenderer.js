@@ -96,7 +96,7 @@ export async function loadLayoutOntology(layoutUrl) {
  * Each entry uses a full "file" path (e.g. "/ontologies/views/...ttl").
  * Supports flat entries and `type: "group"` entries with nested views.
  */
-export async function discoverViews(manifestUrl) {
+export async function loadViews(manifestUrl) {
   try {
     const response = await fetch(manifestUrl);
 

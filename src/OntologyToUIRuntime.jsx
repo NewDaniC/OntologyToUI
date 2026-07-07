@@ -5,7 +5,7 @@ import enUS from 'antd/locale/en_US';
 
 import { serializeOntologies, findEndpoints } from './lib/index.js';
 import { renderUI } from './render/ViewOntologyRenderer.js';
-import { loadLayoutOntology, discoverViews } from './render/components/layout/LayoutOntologyRenderer.js';
+import { loadLayoutOntology, loadViews } from './render/components/layout/LayoutOntologyRenderer.js';
 import UIRenderer from './render/components/ui/UIRenderer.jsx';
 import MainLayout from './render/components/layout/MainLayout.jsx';
 
@@ -37,7 +37,7 @@ function OntologyToUIRuntime({
         setLayoutConfig(config);
         console.log('Layout config loaded:', config);
 
-        const discoveredViews = await discoverViews(manifestUrl);
+        const discoveredViews = await loadViews(manifestUrl);
         setViews(discoveredViews);
         console.log('Views discovered:', discoveredViews);
 
